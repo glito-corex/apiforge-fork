@@ -583,8 +583,13 @@ impl ApiForge {
                 });
                 if res.0 {
                     self.apply_confirm(action);
+                } else if !closed && !res.1 {
+                    self.modal = Some(Modal::Confirm {
+                        title,
+                        message,
+                        action,
+                    });
                 }
-                let _ = (closed, res.1);
             }
             Modal::Settings => {
                 let mut s = self.store.settings.clone();
