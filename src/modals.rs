@@ -556,7 +556,7 @@ impl ApiForge {
                     ui.add_space(16.0);
                     ui.horizontal(|ui| {
                         let label = if danger {
-                            "Delete"
+                            crate::i18n::t("Delete")
                         } else {
                             crate::i18n::t("Confirm")
                         };
@@ -3451,11 +3451,13 @@ impl ApiForge {
                                 crate::theme::text_dim()
                             },
                         );
-                        ui.label(RichText::new(&status).size(12.0).color(if failed {
-                            crate::theme::err()
-                        } else {
-                            crate::theme::text_dim()
-                        }));
+                        ui.label(RichText::new(crate::i18n::td(&status)).size(12.0).color(
+                            if failed {
+                                crate::theme::err()
+                            } else {
+                                crate::theme::text_dim()
+                            },
+                        ));
                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                             ui.label(
                                 RichText::new(crate::i18n::tf("{} events", &[&(events.len())]))
@@ -4778,11 +4780,13 @@ impl ApiForge {
                                     crate::theme::text_dim()
                                 },
                             );
-                            ui.label(RichText::new(&status).size(12.0).color(if failed {
-                                crate::theme::err()
-                            } else {
-                                crate::theme::text_dim()
-                            }));
+                            ui.label(RichText::new(crate::i18n::td(&status)).size(12.0).color(
+                                if failed {
+                                    crate::theme::err()
+                                } else {
+                                    crate::theme::text_dim()
+                                },
+                            ));
                             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                                 ui.label(
                                     RichText::new(crate::i18n::tf("{} events", &[&(log.len())]))
@@ -5947,13 +5951,16 @@ impl ApiForge {
         ui.add_space(6.0);
         ui.horizontal(|ui| {
             ui.label(
-                RichText::new(crate::i18n::tf("Status: {}", &[&(self.ws.status)]))
-                    .size(11.5)
-                    .color(if self.ws.connected {
-                        crate::theme::ok()
-                    } else {
-                        crate::theme::text_dim()
-                    }),
+                RichText::new(crate::i18n::tf(
+                    "Status: {}",
+                    &[&crate::i18n::td(&self.ws.status)],
+                ))
+                .size(11.5)
+                .color(if self.ws.connected {
+                    crate::theme::ok()
+                } else {
+                    crate::theme::text_dim()
+                }),
             );
             if !self.ws.log.is_empty() {
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {

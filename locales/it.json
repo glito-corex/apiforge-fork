@@ -73,6 +73,8 @@
   "No environments yet. Create one to reuse base URLs, tokens and ids.": "Nessun ambiente disponibile. Creane uno per riutilizzare URL di base, token e ID.",
   "New environment": "Nuovo ambiente",
   "Rename": "Rinomina",
+  "Connected": "Connesso",
+  "Stopped": "Arrestato",
   "Delete": "Elimina",
   "ENVIRONMENT VARIABLES": "VARIABILI DELL'AMBIENTE",
   "No environment selected. Pick one above or from the top bar.": "Nessun ambiente selezionato. Scegline uno qui sopra o dalla barra superiore.",

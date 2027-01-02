@@ -73,6 +73,8 @@
   "No environments yet. Create one to reuse base URLs, tokens and ids.": "No environments yet. Create one to reuse base URLs, tokens and ids.",
   "New environment": "New environment",
   "Rename": "Rename",
+  "Connected": "Connected",
+  "Stopped": "Stopped",
   "Delete": "Delete",
   "ENVIRONMENT VARIABLES": "ENVIRONMENT VARIABLES",
   "No environment selected. Pick one above or from the top bar.": "No environment selected. Pick one above or from the top bar.",
