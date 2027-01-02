@@ -554,6 +554,8 @@ impl ApiForge {
                             .color(crate::theme::text_dim()),
                     );
                     ui.add_space(16.0);
+                    // Same height as the shadcn Cancel button, set before the row is laid out.
+                    ui.spacing_mut().interact_size.y = 36.0;
                     ui.horizontal(|ui| {
                         let label = if danger {
                             crate::i18n::t("Delete")
@@ -571,7 +573,7 @@ impl ApiForge {
                             crate::theme::accent()
                         })
                         .corner_radius(CornerRadius::same(10))
-                        .min_size(egui::vec2(86.0, 32.0));
+                        .min_size(egui::vec2(86.0, 36.0));
                         if ui.add_enabled(true, btn).clicked() {
                             submit = true;
                         }
