@@ -1,0 +1,24 @@
+name: Build Windows (perso)
+
+on:
+  push:
+    branches: [build/statuts]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apiforge-windows-x86_64
+          path: target/release/apiforge.exe
+          if-no-files-found: error
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
